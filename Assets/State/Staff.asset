@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Staff
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: "\uC9C0\uD321\uC774"
-  damage: 10
+  damage: 50
   attackInterval: 0.5
   knockbackPower: 0
   projectilePrefab: {fileID: 7458564200767833722, guid: a8786dce5c8b61c48952b1c1df87e27c, type: 3}

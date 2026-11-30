@@ -84,6 +84,11 @@ public class BossMonster : BaseMonster
         targetPumpkin = pumpkin;
     }
 
+    public override void ApplyKnockback(Vector3 direction, float power)
+    {
+        // Bosses keep their position when hit; BaseMonster still plays the hit reaction.
+    }
+
     private void Start()
     {
         CreateTelegraphs();

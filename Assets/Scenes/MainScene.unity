@@ -483,7 +483,7 @@ Transform:
   m_GameObject: {fileID: 131665598}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.31973, y: 0, z: 4.19649}
+  m_LocalPosition: {x: 6.31973, y: 1.12, z: 4.19649}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2307,8 +2307,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0, y: -0.000039100647}
+  m_SizeDelta: {x: 680, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &880000032
 CanvasRenderer:
@@ -2339,7 +2339,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 3
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
@@ -4683,21 +4683,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75c80b1eb76e4a879d15cb2b510b4313, type: 3}
   m_Name: GameProgressionManager
   m_EditorClassIdentifier: Assembly-CSharp::GameProgressionManager
-  auxiliaryWeaponUnlockTimeSeconds: 60
+  auxiliaryWeaponUnlockTimeSeconds: 30
   bossSpawnSchedules:
   - eventName: "\uC911\uAC04 \uBCF4\uC2A4"
-    spawnAtSeconds: 180
+    spawnAtSeconds: 60
     boss: {fileID: 131665605}
     spawnPoint: {fileID: 1978023846}
     targetPumpkin: {fileID: 740149880}
   targetPumpkin: {fileID: 740149880}
+  bossRequiredForClear: {fileID: 131665605}
   gameOverPanel: {fileID: 880000050}
   bossHudPanel: {fileID: 880000001}
   bossHudName: {fileID: 880000012}
   bossHudHealthText: {fileID: 880000042}
   bossHealthFill: {fileID: 880000033}
+  bossHealthBarHorizontalPadding: 4
+  bossHealthBarVerticalPadding: 3
   restartButton: {fileID: 880000094}
   quitButton: {fileID: 880000104}
+  bossSpawnTimerFontSize: 36
+  bossSpawnTimerTopOffset: {x: 0, y: -36}
   bossHealthBarLerpSpeed: 4
 --- !u!1 &1978023845
 GameObject:
@@ -4730,7 +4735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
   center: {fileID: 740149885}
   spawnRadius: 20
-  groundHeight: 0
+  groundHeight: 1
 --- !u!4 &1978023847
 Transform:
   m_ObjectHideFlags: 0
