@@ -1619,6 +1619,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonsterSpawner
   monsterPrefabs:
   - {fileID: 7824229759183533415, guid: 74bcfced07b7e344ea3433665e09cbdd, type: 3}
+  - {fileID: 6233317987545578225, guid: 6c586c16332a57a4985e90a5c2096226, type: 3}
   targetPumpkin: {fileID: 740149880}
   spawnPoint: {fileID: 1978023846}
   spawnInterval: 2
