@@ -833,6 +833,8 @@ GameObject:
   - component: {fileID: 1479331899040021905}
   - component: {fileID: 3008983341968532286}
   - component: {fileID: 7498524233183622953}
+  - component: {fileID: 271800002}
+  - component: {fileID: 271800005}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Untagged
@@ -988,6 +990,42 @@ MonoBehaviour:
   moveSpeed: 10
   gravity: -20
   rotationSpeed: 1080
+--- !u!114 &271800002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8780892777270954482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f2d6c08a7141f58c1032a7e36b91ac, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDashSkill
+  skillName: 대쉬
+  skillDescription: 이동 방향으로 빠르게 대쉬합니다.
+  startsUnlocked: 1
+  baseSkillData: {fileID: 11400000, guid: b17d9b6c7f8f4a68a9d1c5e3012fb450, type: 2}
+  upgradeOptions:
+  - {fileID: 11400000, guid: b17d9b6c7f8f4a68a9d1c5e3012fb451, type: 2}
+  - {fileID: 11400000, guid: b17d9b6c7f8f4a68a9d1c5e3012fb452, type: 2}
+  - {fileID: 11400000, guid: b17d9b6c7f8f4a68a9d1c5e3012fb453, type: 2}
+--- !u!114 &271800005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8780892777270954482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ef196a73afe43609b3202c7f15a620d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDashSkillUI
+  dashButton: {fileID: 0}
+  rechargeSlider: {fileID: 0}
+  rechargeFill: {fileID: 0}
+  radialCooldownOverlay: {fileID: 0}
 --- !u!114 &1932022102029227019
 MonoBehaviour:
   m_ObjectHideFlags: 0

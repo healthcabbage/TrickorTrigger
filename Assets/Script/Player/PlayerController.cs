@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float rotationSpeed = 1080f;
 
     private CharacterController controller;
+    private PlayerDashSkill dashSkill;
     private Camera mainCamera;
     private float verticalVelocity;
     private float shieldTimeRemaining;
@@ -27,6 +28,9 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        dashSkill = GetComponent<PlayerDashSkill>();
+        if (dashSkill == null)
+            dashSkill = gameObject.AddComponent<PlayerDashSkill>();
         mainCamera = Camera.main;
         CurrentHealth = maxHealth;
     }
@@ -70,8 +74,24 @@ public class PlayerController : MonoBehaviour
 
     private void Move()
     {
+        Vector2 input = ReadMovementInput();
+        Vector3 movement = dashSkill != null
+            ? dashSkill.GetMovementDelta(input, transform.forward, moveSpeed, Time.deltaTime, Time.timeScale > 0f)
+            : new Vector3(input.x, 0f, input.y) * moveSpeed * Time.deltaTime;
+
+        if (controller.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = -2f;
+
+        verticalVelocity += gravity * Time.deltaTime;
+        movement.y = verticalVelocity * Time.deltaTime;
+        controller.Move(movement);
+    }
+
+    private static Vector2 ReadMovementInput()
+    {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
+        if (keyboard == null)
+            return Vector2.zero;
 
         Vector2 input = Vector2.zero;
         if (keyboard.wKey.isPressed) input.y += 1f;
@@ -79,15 +99,7 @@ public class PlayerController : MonoBehaviour
         if (keyboard.dKey.isPressed) input.x += 1f;
         if (keyboard.aKey.isPressed) input.x -= 1f;
 
-        input = Vector2.ClampMagnitude(input, 1f);
-
-        Vector3 velocity = new Vector3(input.x, 0f, input.y) * moveSpeed;
-        if (controller.isGrounded && verticalVelocity < 0f)
-            verticalVelocity = -2f;
-
-        verticalVelocity += gravity * Time.deltaTime;
-        velocity.y = verticalVelocity;
-        controller.Move(velocity * Time.deltaTime);
+        return Vector2.ClampMagnitude(input, 1f);
     }
 
     private void LookAtMouse()

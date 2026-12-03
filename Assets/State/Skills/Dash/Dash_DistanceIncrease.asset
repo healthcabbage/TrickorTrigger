@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a0e4c1190f64798807ec15ad2934fb2, type: 3}
+  m_Name: Dash_DistanceIncrease
+  m_EditorClassIdentifier: Assembly-CSharp::DashSkillUpgradeData
+  displayName: "대쉬 거리 증가"
+  description: "대쉬 거리를 50% 증가시킵니다."
+  upgradeType: 1
+  amount: 0.5
