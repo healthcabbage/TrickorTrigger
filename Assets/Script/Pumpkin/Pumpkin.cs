@@ -8,10 +8,15 @@ public class Pumpkin : MonoBehaviour
 
     [Header("Hit Effect")]
     [SerializeField] private GameObject hitEffectPrefab;
+    [SerializeField] private Transform hitEffectPoint;
 
-    private Transform hitEffectPoint;
+    [Header("Recovery Effect")]
+    [SerializeField] private GameObject recoveryEffectPrefab;
+    [SerializeField] private Transform recoveryEffectPoint;
+
     private bool warnedMissingHitEffectPrefab;
     private float currentHealth;
+    private float recoveryTimeAccumulator;
     private bool isDead;
 
     public float CurrentHealth => currentHealth;
@@ -21,7 +26,8 @@ public class Pumpkin : MonoBehaviour
 
     private void Awake()
     {
-        hitEffectPoint = transform.Find("HitEffectPoint");
+        if (hitEffectPoint == null)
+            hitEffectPoint = transform.Find("HitEffectPoint");
 
         if (stats == null)
         {
@@ -31,6 +37,27 @@ public class Pumpkin : MonoBehaviour
 
         currentHealth = stats.maxHealth;
         isDead = false;
+    }
+
+    private void Update()
+    {
+        if (isDead || stats == null || stats.recovery <= 0f ||
+            stats.recoveryIntervalSeconds <= 0f || currentHealth >= stats.maxHealth)
+        {
+            if (stats != null && currentHealth >= stats.maxHealth)
+                recoveryTimeAccumulator = 0f;
+            return;
+        }
+
+        recoveryTimeAccumulator += Time.deltaTime;
+        while (recoveryTimeAccumulator >= stats.recoveryIntervalSeconds && currentHealth < stats.maxHealth)
+        {
+            recoveryTimeAccumulator -= stats.recoveryIntervalSeconds;
+            Heal(stats.recovery);
+        }
+
+        if (currentHealth >= stats.maxHealth)
+            recoveryTimeAccumulator = 0f;
     }
 
     public void TakeDamage(float damage)
@@ -52,7 +79,12 @@ public class Pumpkin : MonoBehaviour
         if (isDead || stats == null || amount <= 0f)
             return;
 
+        float previousHealth = currentHealth;
         currentHealth = Mathf.Min(currentHealth + amount, stats.maxHealth);
+        if (currentHealth <= previousHealth)
+            return;
+
+        SpawnRecoveryEffect();
         HealthChanged?.Invoke(currentHealth, MaxHealth);
     }
 
@@ -71,8 +103,24 @@ public class Pumpkin : MonoBehaviour
         if (hitEffectPoint == null)
             hitEffectPoint = transform.Find("HitEffectPoint");
 
-        Transform point = hitEffectPoint != null ? hitEffectPoint : transform;
-        GameObject effect = Instantiate(hitEffectPrefab, point.position, point.rotation);
+        SpawnParticleEffect(hitEffectPrefab, hitEffectPoint);
+    }
+
+    private void SpawnRecoveryEffect()
+    {
+        if (recoveryEffectPrefab == null)
+            return;
+
+        if (recoveryEffectPoint == null)
+            recoveryEffectPoint = transform.Find("RecoveryEffectPoint");
+
+        SpawnParticleEffect(recoveryEffectPrefab, recoveryEffectPoint);
+    }
+
+    private void SpawnParticleEffect(GameObject prefab, Transform effectPoint)
+    {
+        Transform point = effectPoint != null ? effectPoint : transform;
+        GameObject effect = Instantiate(prefab, point.position, point.rotation);
         ParticleSystem[] particleSystems = effect.GetComponentsInChildren<ParticleSystem>(true);
         float effectLifetime = 1f;
 
