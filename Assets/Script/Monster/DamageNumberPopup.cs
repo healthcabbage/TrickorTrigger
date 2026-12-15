@@ -6,6 +6,7 @@ public sealed class DamageNumberPopup : MonoBehaviour
 {
     [SerializeField] private TMP_Text popupTemplate;
     [SerializeField] private Color damageColor = new Color(0.96f, 0.16f, 0.13f, 1f);
+    [SerializeField] private Color recoveryColor = new Color(0.2f, 0.95f, 0.32f, 1f);
     [SerializeField, Min(0.1f)] private float lifetime = 0.8f;
     [SerializeField, Min(0f)] private float riseDistance = 72f;
 
@@ -28,13 +29,26 @@ public sealed class DamageNumberPopup : MonoBehaviour
 
     public static void Show(float damage, Vector3 worldPosition)
     {
+        ShowDamage(damage, worldPosition);
+    }
+
+    public static void ShowDamage(float damage, Vector3 worldPosition)
+    {
         if (instance == null || instance.popupTemplate == null || damage <= 0f)
             return;
 
-        instance.CreatePopup(damage, worldPosition);
+        instance.CreatePopup(damage, worldPosition, instance.damageColor, false);
     }
 
-    private void CreatePopup(float damage, Vector3 worldPosition)
+    public static void ShowRecovery(float amount, Vector3 worldPosition)
+    {
+        if (instance == null || instance.popupTemplate == null || amount <= 0f)
+            return;
+
+        instance.CreatePopup(amount, worldPosition, instance.recoveryColor, true);
+    }
+
+    private void CreatePopup(float amount, Vector3 worldPosition, Color color, bool isRecovery)
     {
         Camera worldCamera = Camera.main;
         if (worldCamera == null || canvasRect == null)
@@ -50,8 +64,9 @@ public sealed class DamageNumberPopup : MonoBehaviour
 
         TMP_Text popup = Instantiate(popupTemplate, canvasRect, false);
         popup.gameObject.SetActive(true);
-        popup.text = Mathf.RoundToInt(damage).ToString();
-        popup.color = damageColor;
+        string valueText = Mathf.RoundToInt(amount).ToString();
+        popup.text = isRecovery ? $"+{valueText}" : valueText;
+        popup.color = color;
         popup.alignment = TextAlignmentOptions.Center;
         popup.enableAutoSizing = false;
         popup.fontSize = 42f;

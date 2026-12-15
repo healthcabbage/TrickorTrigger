@@ -2108,6 +2108,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 990001002, guid: 32a07afdb9244484ea69e3551e9cbd4f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.243
+      objectReference: {fileID: 0}
     - target: {fileID: 5105467327554759180, guid: 32a07afdb9244484ea69e3551e9cbd4f, type: 3}
       propertyPath: m_LocalScale.x
       value: 7
@@ -2195,8 +2199,11 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 9dc3b9cfbf86a47459d8279420aa28ba, type: 2}
   hitEffectPrefab: {fileID: 467751860875805754, guid: e7b83b12b76cd6e4cb20c9c72cdc1c6c, type: 3}
   hitEffectPoint: {fileID: 1662704284}
-  recoveryEffectPrefab: {fileID: 0}
-  recoveryEffectPoint: {fileID: 0}
+  recoveryEffectPrefab: {fileID: 1399491476850481373, guid: 49b2e548d97d0084eaa54a91fc315e9f, type: 3}
+  recoveryEffectPoint: {fileID: 1662704284}
+  healthNumberSideGap: 0.35
+  hitFlashDuration: 0.14
+  hitFlashRedStrength: 0.4
 --- !u!65 &740149881
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4062,6 +4069,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageNumberPopup
   popupTemplate: {fileID: 880001012}
   damageColor: {r: 0.96, g: 0.16, b: 0.13, a: 1}
+  recoveryColor: {r: 0.2, g: 0.95, b: 0.32, a: 1}
   lifetime: 0.8
   riseDistance: 72
 --- !u!1 &880002001
