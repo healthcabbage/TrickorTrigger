@@ -28,31 +28,52 @@ public class MonsterSpawner : MonoBehaviour
 
         spawnTimer -= spawnInterval;
 
-        SpawnMonster();
+        TrySpawnMonster();
     }
 
-    private void SpawnMonster()
+    public int SpawnWave(int monsterCount)
+    {
+        int spawnedCount = 0;
+        int requestedCount = Mathf.Max(0, monsterCount);
+        for (int i = 0; i < requestedCount; i++)
+        {
+            if (!TrySpawnMonster())
+                break;
+
+            spawnedCount++;
+        }
+
+        return spawnedCount;
+    }
+
+    public bool SpawnMonsterImmediately()
+    {
+        spawnTimer = 0f;
+        return TrySpawnMonster();
+    }
+
+    private bool TrySpawnMonster()
     {
         // 필수 참조 확인
         if (monsterPrefabs == null || monsterPrefabs.Length == 0)
-            return;
+            return false;
 
         if (targetPumpkin == null || spawnPoint == null)
-            return;
+            return false;
 
         // 이미 파괴된 몬스터 제거
         activeMonsters.RemoveAll(monster => monster == null);
 
         // 활성 몬스터 수 제한
         if (activeMonsters.Count >= maxMonsterCount)
-            return;
+            return false;
 
         // 랜덤 몬스터 선택
         int randomIndex = Random.Range(0, monsterPrefabs.Length);
         BaseMonster prefab = monsterPrefabs[randomIndex];
 
         if (prefab == null)
-            return;
+            return false;
 
         Vector3 spawnPosition = spawnPoint.GetRandomSpawnPosition();
 
@@ -66,5 +87,6 @@ public class MonsterSpawner : MonoBehaviour
         monster.SetTarget(targetPumpkin);
 
         activeMonsters.Add(monster);
+        return true;
     }
 }
