@@ -820,8 +820,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterWaveSpawner
   monsterSpawner: {fileID: 672628748}
-  waveIntervalSeconds: 5
-  monstersPerWave: 20
+  waveIntervalSeconds: 20
+  monstersPerWave: 10
   warningText: {fileID: 391000102}
   warningDuration: 2.5
   warningBounceHeight: 24
@@ -1892,6 +1892,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 271800011, guid: eca8120131aa82c4ab3f5d959be8f668, type: 3}
+      propertyPath: playerExperience
+      value: 
+      objectReference: {fileID: 1257572638}
     - target: {fileID: 535182244912810646, guid: eca8120131aa82c4ab3f5d959be8f668, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.36406

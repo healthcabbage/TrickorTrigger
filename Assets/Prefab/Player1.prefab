@@ -835,6 +835,7 @@ GameObject:
   - component: {fileID: 7498524233183622953}
   - component: {fileID: 271800002}
   - component: {fileID: 271800005}
+  - component: {fileID: 271800011}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Untagged
@@ -1116,3 +1117,22 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a5a3152509fe49d1a20c96ba17b2a8ce, type: 2}
   - {fileID: 11400000, guid: 0ec15fcbb89e4f96955295fe055c16d9, type: 2}
   - {fileID: 11400000, guid: 6a137e43ad9a4f8e89a6b9a1e58ccdae, type: 2}
+--- !u!114 &271800011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8780892777270954482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6947e486fded49dc9608f8b3f90d85f8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerItemMagnet
+  playerState: {fileID: 11400000, guid: e5ba4915594e42dda61cc6a0018ab45f, type: 2}
+  playerExperience: {fileID: 0}
+  attractionSpeed: 12
+  itemLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  overlapBufferSize: 128

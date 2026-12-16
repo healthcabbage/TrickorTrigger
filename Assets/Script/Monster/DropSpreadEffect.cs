@@ -64,7 +64,10 @@ public sealed class DropSpreadEffect : MonoBehaviour
         if (drop == null)
             yield break;
 
-        Vector3 restingPosition = drop.position;
+        // Add only the change in bob height each frame. Some pickup prefabs use
+        // their root as EffectTransform, so assigning a saved local position would
+        // pin the whole item and overwrite the magnet's movement.
+        float previousBob = 0f;
         Quaternion restingRotation = drop.rotation;
         float phase = Random.Range(0f, Mathf.PI * 2f);
         float bobHeight = Random.Range(0.06f, 0.12f);
@@ -74,7 +77,8 @@ public sealed class DropSpreadEffect : MonoBehaviour
         while (drop != null)
         {
             float bob = Mathf.Sin(Time.time * bobSpeed + phase) * bobHeight;
-            drop.position = restingPosition + Vector3.up * bob;
+            drop.position += Vector3.up * (bob - previousBob);
+            previousBob = bob;
             restingRotation *= Quaternion.Euler(0f, spinSpeed * Time.deltaTime, 0f);
             drop.rotation = restingRotation;
             yield return null;
