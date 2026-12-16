@@ -53,6 +53,8 @@ GameObject:
   - component: {fileID: 328915695481612953}
   - component: {fileID: 741141562827747522}
   - component: {fileID: 271800010}
+  - component: {fileID: 271800013}
+  - component: {fileID: 271800015}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -353,3 +355,50 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   overlapBufferSize: 128
+--- !u!114 &271800013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2209231673449543589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd95ac66902a4dc7afa6e7d4cdd91b60, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSlowFieldSkill
+  skillName: 둔화 장판
+  skillDescription: Q를 눌러 현재 위치에 둔화 장판을 설치합니다.
+  startsUnlocked: 1
+  upgradeOptions: []
+  skillData: {fileID: 11400000, guid: 8468b24798da43e69c2426e0e4ae6d48, type: 2}
+  radius: 4
+  movementSpeedMultiplier: 0.5
+  activationKey: 31
+  monsterLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  colliderBufferSize: 128
+  fieldVisualPrefab: {fileID: 0}
+  fieldColor: {r: 0.35, g: 0.7, b: 1, a: 0.8}
+  ringWidth: 0.05
+  ringSegments: 64
+  visualHeight: 0.04
+--- !u!114 &271800015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2209231673449543589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19816c5998fb4a3ab404864111421151, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSlowFieldSkillUI
+  skillButton: {fileID: 0}
+  buttonImage: {fileID: 0}
+  cooldownGauge: {fileID: 0}
+  availableSprite: {fileID: 0}
+  cooldownSprite: {fileID: 0}
+  cooldownGaugeColor: {r: 0, g: 0, b: 0, a: 0.68}

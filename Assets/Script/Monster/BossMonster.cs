@@ -153,7 +153,10 @@ public class BossMonster : BaseMonster
         if (distance > 0.001f)
         {
             Face(toPumpkin);
-            transform.position += toPumpkin.normalized * bossStats.moveSpeed * Time.deltaTime;
+            transform.position += toPumpkin.normalized
+                * bossStats.moveSpeed
+                * SkillMovementSpeedMultiplier
+                * Time.deltaTime;
         }
     }
 
@@ -260,7 +263,7 @@ public class BossMonster : BaseMonster
             return;
         }
 
-        float step = bossStats.chargeSpeed * Time.deltaTime;
+        float step = bossStats.chargeSpeed * SkillMovementSpeedMultiplier * Time.deltaTime;
         step = Mathf.Min(step, Mathf.Max(0f, bossStats.chargeDistance - chargeTravelled));
         Vector3 from = transform.position;
         Vector3 to = from + chargeDirection * step;

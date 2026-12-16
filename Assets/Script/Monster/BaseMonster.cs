@@ -45,6 +45,7 @@ public class BaseMonster : MonoBehaviour
     private bool lockDeathPosition;
     private bool isBeingKnockedBack;
     private Coroutine knockbackCoroutine;
+    private float skillMovementSpeedMultiplier = 1f;
     private static readonly int MoveSpeedId = Animator.StringToHash("MoveSpeed");
     private static readonly int AttackId = Animator.StringToHash("Attack");
     private static readonly int DeathId = Animator.StringToHash("Death");
@@ -53,7 +54,13 @@ public class BaseMonster : MonoBehaviour
     public float CurrentHealth => _currentHealth;
     public bool IsDead => isDead;
     public MonsterState CurrentState => _currentState;
+    protected float SkillMovementSpeedMultiplier => skillMovementSpeedMultiplier;
     public event System.Action<float> HealthChanged;
+
+    public void SetSkillMovementSpeedMultiplier(float multiplier)
+    {
+        skillMovementSpeedMultiplier = Mathf.Clamp(multiplier, 0f, 1f);
+    }
 
     protected virtual void Awake()
     {
@@ -160,6 +167,7 @@ public class BaseMonster : MonoBehaviour
 
         transform.position += direction
             * _monsterStats.movespeed
+            * skillMovementSpeedMultiplier
             * Time.deltaTime;
     }
 
